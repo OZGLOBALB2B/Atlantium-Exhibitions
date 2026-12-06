@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlantium · גיידליין עיצוב לתערוכות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a precise brand manual for designers, calm and technical, the way Atlantium's own walls talk.
+   IDEA: the guideline behaves like an Atlantium booth wall: teal message block, photo, white base, the A as watermark.
+   PICTURE: the client's own booths and posters, annotated with numbered pins.
+   COLOUR and TYPE: teal #00BAC6 dominant, navy #1E3063 anchor, white and #EBEBEC; Poppins only, two-weight headlines.
+   LAYOUT: full-width colour bands like wall panels; content to 1240px; figures large, rules beside them. */
+:root{color-scheme:light dark;
+  --teal:#00BAC6;--navy:#1E3063;--gray:#EBEBEC;--orange:#F47A4D;--white:#fff;
+  --bg:light-dark(#ffffff,#101a3c);--ink:light-dark(#1E3063,#eef3fb);--muted:light-dark(#4d5a80,#aeb9d6);
+  --soft:light-dark(#F0F7FA,#18244d);--line:light-dark(#D3E3EA,#2a3866);--card:light-dark(#ffffff,#16224a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Poppins,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px);font-weight:600;letter-spacing:-.01em}
+h2 span{display:block;font-weight:400}
+h3{font-size:20px;font-weight:600;line-height:1.25}
+p{margin:0;text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px);position:relative;overflow:hidden}
+.band.soft{background:var(--soft)}
+.band.teal{background:var(--teal);color:#fff}
+.band.navy{background:var(--navy);color:#fff}
+.band.teal .muted,.band.navy .muted{color:rgba(255,255,255,.82)}
+.muted{color:var(--muted)}
+.lede{font-size:18px;max-width:62ch;margin-top:18px}
+.A{display:block;background:currentColor;-webkit-mask:url(img/A.svg) center/contain no-repeat;mask:url(img/A.svg) center/contain no-repeat;aspect-ratio:1533/1233}
+.logo{display:block;background:currentColor;-webkit-mask:url(img/logo.svg) center/contain no-repeat;mask:url(img/logo.svg) center/contain no-repeat;aspect-ratio:1408/130.5}
+.lk{display:block}.lk .logo{width:100%;margin:0}.lk em{display:block;font-style:normal;font-weight:400;text-align:center;letter-spacing:.32em;font-size:.95em;margin-top:.45em;margin-inline-end:-.32em;white-space:nowrap}
+/* nav */
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr)}
+.nav{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;background:#131F42;color:#fff;display:flex;flex-direction:column;padding:32px 20px 24px;z-index:20}
+.nav .brand{display:block;color:var(--teal);width:168px;margin:0;margin-inline-start:12px;margin-bottom:6px;font-size:10px}
+.nav .sub{font-size:13px;color:rgba(255,255,255,.6);margin:10px 0 18px;margin-inline-start:12px}
+.lang{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin:0 0 22px;margin-inline-start:12px;font-size:13px;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:2px;min-height:0}
+.lang a,.lang span{padding:4px 12px;border-radius:999px;min-height:0;font-size:13px;text-decoration:none;color:rgba(255,255,255,.75)}
+.lang [aria-current=page]{background:var(--teal);color:#fff}
+.nav .lang a{display:inline;padding:4px 12px;min-height:0}
+.nav>*{flex-shrink:0}
+.nav ol{list-style:none;margin:0;padding:0;counter-reset:n}
+.nav a{display:flex;gap:12px;align-items:center;text-decoration:none;font-size:15px;padding:9px 12px;border-radius:6px;color:rgba(255,255,255,.78);min-height:42px;transition:background-color .16s ease-out,color .16s ease-out}
+.nav ol a::before{counter-increment:n;content:counter(n);font-size:12px;width:18px;color:rgba(255,255,255,.45)}
+.nav a[aria-current=true]{background:var(--teal);color:#fff}
+.nav ol a[aria-current=true]::before{color:#fff}
+@media (hover:hover) and (pointer:fine){.nav a:not([aria-current=true]):hover{color:#fff;background:rgba(255,255,255,.07)}}
+.top{display:none}
+html{scroll-padding-top:24px}
+/* cover */
+.cover{background:var(--navy);color:#fff;padding:clamp(64px,9vw,140px) max(5vw,16px) clamp(56px,7vw,110px);position:relative;overflow:hidden;min-height:min(86vh,760px);display:flex;align-items:center}
+.cover .bigA{--w:min(39vw,410px);position:absolute;color:#fff;opacity:.1;width:var(--w);right:calc(var(--w) * -.4);top:50%;transform:translateY(-50%)}
+.cover .grid{display:block;position:relative;width:100%}
+.cover .cvl{width:min(300px,70%);color:var(--teal);margin-bottom:44px;font-size:13px}.cover .cvl em{color:#fff}
+.cover .grid>div{max-width:min(560px,58%)}
+.cover h1{font-size:clamp(38px,5.2vw,64px);font-weight:600}
+.cover h1 span{display:block;font-weight:300}
+.cover p{margin-top:22px;max-width:46ch;color:rgba(255,255,255,.85)}
+.cover .meta{margin:28px 0 0;font-size:14px;color:rgba(255,255,255,.65)}
+.cover figure{margin:0;align-self:end}
+.cover figure img{border-radius:6px 6px 0 0}
+.seam{height:clamp(40px,6vw,80px);background:#fff}
+/* principles */
+.princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:40px;background:var(--line);border:2px solid var(--line)}
+.princ div{background:var(--card);padding:26px 24px 28px}
+.princ b{display:block;font-size:44px;font-weight:600;color:var(--teal);line-height:1}
+.princ h3{margin:14px 0 8px}
+.princ p{font-size:15px;color:var(--muted)}
+.src{font-size:13px;color:var(--muted);margin-top:10px}
+.band.teal .src,.band.navy .src{color:rgba(255,255,255,.75)}
+/* figures + pins */
+.fig2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,48px);align-items:start;margin-top:40px}
+.fig2.rev{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.shot{position:relative;margin:0}
+.shot img{border-radius:4px;width:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;font-size:14px;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 4px 10px rgba(0,0,0,.25)}
+figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.band.teal figcaption,.band.navy figcaption{color:rgba(255,255,255,.78)}
+.keys{list-style:none;margin:0;padding:0;counter-reset:k}
+.keys li{position:relative;padding:0 0 16px;padding-inline-start:44px;font-size:15.5px}
+.keys li::before{counter-increment:k;content:counter(k);position:absolute;inset-inline-start:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+.keys b{font-weight:600}
+/* rule card */
+.rule{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rule div{border-top:3px solid var(--teal);padding-top:12px;font-size:15px}
+.rule div:nth-child(2){border-color:var(--navy)}
+.rule div:nth-child(3){border-color:var(--orange)}
+.band.navy .rule div:nth-child(2){border-color:#fff}
+.rule h4{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.02em}
+/* A roles */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.role{display:flex;flex-direction:column;gap:12px}
+.role .tile{aspect-ratio:1/1.15;border-radius:4px;position:relative;overflow:hidden}
+.role h3{font-size:16px}
+.role p{font-size:14px;color:var(--muted)}
+.t1{background:var(--teal)}.t1 .A{position:absolute;width:120%;left:20%;top:30%;color:#fff;opacity:.18}
+.t2{background:var(--navy)}.t2::after{content:"";position:absolute;right:0;top:0;bottom:0;width:calc(100% / 3);background:var(--teal)}.t2 .A{position:absolute;width:60%;left:calc(200% / 3 - 30%);top:50%;transform:translateY(-50%);color:#fff;opacity:.18;z-index:1}
+.t3{background:linear-gradient(90deg,var(--teal) 55%,#7fb4c9 55%)}.t3 .A{position:absolute;width:80%;left:28%;top:28%;color:#fff;opacity:.2}
+.t4{background:url(img/aquasur-a-wall.jpg) 18% 50%/cover}
+.t5{background:#fff;border:1px solid var(--line);display:grid;place-items:center}.t5 .A{width:52%;color:var(--teal)}
+.gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:40px}
+.gallery figure{margin:0}
+#imagery .gallery{display:flex;flex-wrap:wrap;align-items:flex-start}#imagery .gallery figure{flex:var(--ar) 1 0}#imagery .gallery img{width:100%;border-radius:4px}#imagery .gallery .br{flex-basis:100%;height:0;margin-top:-18px}
+@media(max-width:600px){#imagery .gallery figure{flex-basis:100%}}
+.g4{grid-column:span 4}.g5{grid-column:span 5}.g6{grid-column:span 6}.g7{grid-column:span 7}.g3{grid-column:span 3}.g8{grid-column:span 8}.g12{grid-column:1/-1}
+/* colour */
+.sw{display:grid;grid-template-columns:2.2fr 1.6fr 1fr 1fr .7fr;gap:14px;margin-top:40px}
+.sw div{border-radius:4px;min-height:190px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px}
+.sw b{font-size:17px;font-weight:600;display:block;margin-bottom:4px}
+.sw .c1{background:var(--teal);color:#fff}.sw .c2{background:var(--navy);color:#fff}.sw .c3{background:#fff;color:var(--navy);border:1px solid var(--line)}.sw .c4{background:var(--gray);color:var(--navy)}.sw .c5{background:var(--orange);color:#fff}
+.mix{margin-top:44px;display:grid;gap:12px}
+.mix .row{display:grid;grid-template-columns:150px minmax(0,1fr) 62px;gap:14px;align-items:center;font-size:14px}
+.bar{display:flex;height:28px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%}
+.bar .te{background:var(--teal)}.bar .na{background:var(--navy)}.bar .wh{background:#fff}.bar .gr{background:var(--gray)}.bar .ph{background:repeating-linear-gradient(135deg,#7aa9bf 0 6px,#5f93ab 6px 12px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;margin-top:6px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px;border:1px solid var(--line)}
+.l1::before{background:var(--teal)}.l2::before{background:var(--navy)}.l3::before{background:#fff}.l4::before{background:var(--gray)}.l5::before{background:repeating-linear-gradient(135deg,#7aa9bf 0 3px,#5f93ab 3px 6px)}
+/* type */
+.spec{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:40px;align-items:start}
+.panel{background:var(--teal);color:#fff;padding:clamp(24px,3vw,40px);border-radius:4px;position:relative;overflow:hidden}
+.panel .A{position:absolute;width:70%;right:-12%;top:18%;color:#fff;opacity:.16}
+.panel .logo{width:150px;color:#fff;margin-bottom:28px;position:relative}
+.panel .h1{font-size:clamp(26px,3vw,38px);font-weight:700;color:var(--navy);line-height:1.12;position:relative}
+.panel .h2{font-size:clamp(24px,2.7vw,34px);font-weight:400;line-height:1.15;position:relative}
+.panel .stat{display:flex;align-items:flex-start;gap:10px;margin-top:26px;position:relative}
+.panel .stat b{font-size:56px;font-weight:600;line-height:.9}.panel .stat sup{font-size:24px;font-weight:600}
+.panel .stat span{font-size:15px;line-height:1.3;padding-top:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-weight:600;font-size:13px;color:var(--muted);padding:10px 0;padding-inline-end:12px;border-bottom:2px solid var(--ink)}
+td{padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.band.navy th{color:rgba(255,255,255,.75);border-color:#fff}.band.navy td{border-color:rgba(255,255,255,.2)}
+.scroll{overflow-x:auto}
+/* logo variants */
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.lv div{border-radius:4px;aspect-ratio:16/9;display:grid;place-items:center;padding:8% 12% 18%;position:relative}
+.lv .lk{width:100%;font-size:clamp(8px,.85vw,11px)}.lv .on-navy em{color:#fff}
+.lv small{position:absolute;left:12px;right:12px;bottom:8px;font-size:12px;line-height:1.3}
+.lv .on-teal{background:var(--teal);color:#fff}.lv .on-navy{background:var(--navy);color:var(--teal)}.lv .on-white{background:#fff;color:var(--teal);border:1px solid var(--line)}.lv .on-x{background:var(--teal);color:var(--navy)}
+.lv .on-navy small{color:#fff}.lv .on-x small{color:var(--navy)}
+.lv .on-x::after{content:"Exception: PMEC only";position:absolute;top:10px;right:10px;font-size:11px;background:var(--orange);color:#fff;padding:2px 8px;border-radius:999px}
+/* hierarchy stack */
+.stack6{display:grid;gap:8px;margin-top:8px}
+/* layouts */
+.lay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:40px}
+.lay article{background:var(--card);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.lay article > div{padding:22px 24px 26px}
+.lay h3{margin-bottom:10px}
+.lay ul{margin:10px 0 0;padding-inline-start:18px;font-size:15px}
+.lay li{margin-bottom:6px}
+.tag{display:inline-block;font-size:12px;font-weight:500;background:var(--soft);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+/* checklist */
+.check{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.check li{background:var(--navy)}
+.check label{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;cursor:pointer;font-size:15.5px;min-height:44px}
+.check input{appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--teal);border-radius:4px;margin:1px 0 0;display:grid;place-items:center;cursor:pointer}
+.check input:checked{background:var(--teal)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check input:checked + span{opacity:.6}
+.progress{margin-top:22px;display:flex;align-items:center;gap:14px;font-size:14px}
+.progress .bar{flex:1;max-width:340px;border-color:rgba(255,255,255,.3);height:10px}
+.progress .bar i{background:var(--teal);width:0;transition:width .3s ease-out}
+.btn{font:inherit;font-size:14px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 18px;cursor:pointer;min-height:40px}
+.btn:active{transform:scale(.97)}
+footer{background:var(--navy);color:rgba(255,255,255,.7);padding:28px max(5vw,16px);font-size:13px;border-top:1px solid rgba(255,255,255,.12)}
+@media(max-width:1000px){
+  .shell{grid-template-columns:1fr}
+  .top{display:flex;position:sticky;top:0;z-index:30;background:#131F42;color:#fff;align-items:center;justify-content:space-between;padding:10px 16px;min-height:56px}
+  .top .logo{width:130px;color:var(--teal)}
+  .top .tr{display:flex;gap:10px;align-items:center}.top .lang{margin:0}
+  .nav .lang{display:none}
+  .top button{font:inherit;font-size:14px;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;touch-action:manipulation}
+  .nav{position:fixed;inset:56px 0 0 0;height:auto;transform:translateX(-100%);transition:transform .25s ease-out;visibility:hidden}
+  .nav.open{transform:none;visibility:visible}
+  .nav .brand,.nav .sub{display:none}
+  html{scroll-padding-top:72px}
+}
+@media(max-width:900px){
+  .cover .grid,.fig2,.fig2.rev,.spec{grid-template-columns:1fr}
+  .princ{grid-template-columns:1fr 1fr}
+  .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery>*{grid-column:span 6!important}
+  .sw{grid-template-columns:1fr 1fr}.sw div{min-height:120px}
+  .lv{grid-template-columns:1fr 1fr}
+  .lay{grid-template-columns:1fr}
+  .check{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .cover{min-height:0}.cover .grid>div{max-width:none}.cover .bigA{--w:56vw}
+  .lv{grid-template-columns:1fr}
+  .princ,.rule{grid-template-columns:1fr}
+  .gallery>*{grid-column:1/-1!important}
+  .mix .row{grid-template-columns:1fr 50px}.mix .row .bar{grid-column:1/-1;order:3}
+  .pin{width:24px;height:24px;font-size:12px}
+  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;font-size:12px}
+}
+/* Hebrew: Latin stays in Poppins, Hebrew glyphs fall through to Google Sans */
+body{font-family:Poppins,"Google Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Poppins,"Google Sans",sans-serif;letter-spacing:0}
+h2{line-height:1.15}.cover h1{line-height:1.12}
+
+.cover .bigA{right:auto;left:calc(var(--w) * -.4)}
+.lk{direction:ltr}
+.nav .lang,.top .lang{direction:rtl}
+@media(max-width:1000px){.nav{transform:translateX(100%)}.nav.open{transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo" role="img" aria-label="Atlantium"></span><div class="tr"><span class="lang"><a href="index.html" hreflang="en" lang="en">EN</a><span aria-current="page">עב</span></span><button type="button" id="mb" aria-expanded="false" aria-controls="nav">תפריט</button></div></div>
+<div class="shell">
+<nav class="nav" id="nav" aria-label="סקשנים">
+  <a href="#home" class="brand" style="padding:0;min-height:0;background:none" aria-label="Atlantium, חזרה לראש העמוד"><span class="lk" dir="ltr"><span class="logo"></span><em>Pure Performance</em></span></a>
+  <p class="sub">גיידליין עיצוב לתערוכות</p>
+  <span class="lang" aria-label="שפה"><a href="index.html" hreflang="en" lang="en">English</a><span aria-current="page">עברית</span></span>
+  <ol>
+    <li><a href="#principles">עקרונות</a></li><li><a href="#a">ה-A</a></li><li><a href="#colour">צבע</a></li><li><a href="#type">טיפוגרפיה</a></li><li><a href="#logo">לוגו וקווי מבט</a></li><li><a href="#message">היררכיית מסרים</a></li><li><a href="#imagery">צילום</a></li><li><a href="#demo">דמו ודלפק</a></li><li><a href="#layouts">פריסות</a></li><li><a href="#decisions">החלטות פתוחות</a></li><li><a href="#checklist">צ'קליסט</a></li>
+  </ol>
+</nav>
+<div class="main">
+
+<header class="cover" id="home">
+  <span class="A bigA" aria-hidden="true"></span>
+  <div class="wrap grid">
+    <div>
+      <span class="lk cvl" dir="ltr" role="img" aria-label="Atlantium Pure Performance"><span class="logo"></span><em>Pure Performance</em></span>
+      <h1>גיידליין עיצוב <span>לתערוכות: ביתנים, קירות ופוסטרים</span></h1>
+      <p>מבוסס על עשר תערוכות של <bdi>Atlantium</bdi> מ-2025 עד 2026. משתמשים בו בתחילת פרויקט, ושוב בבדיקת הקונספט הראשון. כל כלל אפשר לבדוק על הדמיה.</p>
+      <p class="meta">לשרון ולצוות העיצוב של <bdi>OZ</bdi> · דצמבר 2026</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="principles">
+  <div class="wrap">
+    <h2>שישה עוגנים <span>שהופכים ביתן לביתן של <bdi>Atlantium</bdi></span></h2>
+    <p class="lede muted">קונספט ששומר על כל השישה ישתייך למשפחה גם כשהפריסה חדשה. ערכי הצבע נלקחו מהגדרות הצבע בתוך קובצי ה-PDF עצמם. לא התקבל ספר מותג רשמי, ולכן בכל מקום שבו הוא סותר את העמוד הזה, ספר המותג קובע.</p>
+    <div class="princ">
+      <div><b>1</b><h3>טורקיז מוביל, נייבי מעגן</h3><p>שדות מסר גדולים בטורקיז <bdi>#00BAC6</bdi>. הנייבי <bdi>#1E3063</bdi> נושא טקסט, פסי כותרת, עמודים ודלפקים.</p><p class="src">PMEC, CBST, Fenasan, IFAT, Aquatech, SIWW, WEFTEC</p></div>
+      <div><b>2</b><h3>בלוק צבע + צילום, בסיס לבן</h3><p>כל פאנל מצמיד בלוק טורקיז (או נייבי) לצילום אחד, מעל בסיס לבן או אפור בהיר.</p><p class="src">PMEC, CIIE, CBST, Fenasan, WEFTEC, Philippines</p></div>
+      <div><b>3</b><h3>המוצר יושב על התפר</h3><p>הדמיית נירוסטה חתוכה עם צל רך יושבת על הקו שבין הצבע ללבן, ופורצת את הבלוק.</p><p class="src"><bdi>PMEC, CIIE, CBST, Fenasan</bdi>, 6 רול-אפים בפיליפינים</p></div>
+      <div><b>4</b><h3>ה-A היא אלמנט גרפי</h3><p>הקשת מהלוגו חוזרת ענקית, חתוכה ושקופה, או שלמה כאייקון מלא על אלמנטים תלת-ממדיים.</p><p class="src">כל הקבצים חוץ מקירות <bdi>Aquatech</bdi></p></div>
+      <div><b>5</b><h3>הלוגו פותח כל שדה מסר</h3><p><bdi>ATLANTIUM</bdi> יושב בראש כל פאנל ראשי, ובנקודה הגבוהה ביותר שנראית בביתן בנוי.</p><p class="src">פאשיה, מגדל, ראש כל קיר</p></div>
+      <div><b>6</b><h3>מים הם חומר</h3><p>טקסטורת אוקיינוס במבט מלמעלה משמשת כצבע רביעי על משטחים גבוהים וצרים.</p><p class="src"><bdi>IFAT</bdi> קירות 1, 9, 10, 12 · מגדל <bdi>WEFTEC · Aquasur · CBST</bdi></p></div>
+    </div>
+    <div class="fig2">
+      <figure class="shot">
+        <img src="img/pmec.jpg" alt="פוסטר פארמה של PMEC הודו" width="1400" height="1120">
+        <span class="pin" style="left:43%;top:9%">1</span>
+        <span class="pin" style="left:45%;top:21%">2</span>
+        <span class="pin" style="left:60%;top:54%">3</span>
+        <span class="pin" style="left:54%;top:17%">4</span>
+        <span class="pin" style="left:93%;top:10%">5</span>
+        <span class="pin" style="left:46%;top:64%">6</span>
+        <span class="pin" style="left:42%;top:80%">7</span>
+        <figcaption><bdi>PMEC_India_Poster_Pharma_1500x1200_V4.pdf</bdi>: עוגנים 1 עד 5 בפריים אחד.</figcaption>
+      </figure>
+      <div>
+        <h3 style="margin-bottom:18px">על מה להסתכל</h3>
+        <ol class="keys">
+          <li><b>לוגו</b> בפינה השמאלית העליונה של בלוק הטורקיז.</li>
+          <li><b>כותרת</b> בשני משקלים: הבטחת המוצר בבולד.</li>
+          <li><b>שורת תועלת</b> ב-Regular.</li>
+          <li><b><bdi>A</bdi> כסימן מים</b>, לבנה בכ-12%, עוברת מהטורקיז אל הצילום.</li>
+          <li><b>צילום אחד</b>, קריר, כחול-טורקיז.</li>
+          <li><b>הדמיית מוצר על התפר</b> בין בלוק הטורקיז לבסיס הלבן.</li>
+          <li><b>יישומים</b> כרשימה קצרה על הלבן.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="a">
+  <div class="wrap">
+    <h2>ה-A <span>יש לה שלושה תפקידים קבועים</span></h2>
+    <p class="lede muted">זו הקשת של ה-A בלוגוטייפ: פינה שמאלית עליונה מעוגלת, רגל ימנית שמסתיימת בחיתוך אלכסוני, וקו פנימי סוחף. כל משטח מקבל תפקיד אחד, ואף פעם לא שתי <bdi>A</bdi> דומיננטיות זו לצד זו.</p>
+    <div class="roles">
+      <div class="role"><div class="tile t2"><span class="A"></span></div><h3>1. סימן מים על פס נייבי</h3><p>שלמה ולא חתוכה, בהירה בכ-15% מהנייבי, יושבת על התפר ועוברת אל לשונית הסקטור בטורקיז.</p><p class="src"><bdi>Philippines</bdi> (כל ה-9), ברושור</p></div>
+      <div class="role"><div class="tile t4" role="img" aria-label="מגדל אוקיינוס עם A חתוכה"></div><h3>2. <bdi>A</bdi> ענקית על מים</h3><p>לבן שקוף מעל טקסטורת אוקיינוס, חתוכה, כמעט בגובה מלא של מגדלים צרים או של קיר שלם.</p><p class="src"><bdi>IFAT</bdi> קירות <bdi>1 + 12, Aquasur</bdi></p></div>
+      <div class="role"><div class="tile t5"><span class="A"></span></div><h3>3. אייקון מלא</h3><p>שלמה ואטומה: טורקיז על לבן, לבן על נייבי, לבן על אוקיינוס, או מילוי אוקיינוס על נייבי. על דלפק, עמוד, מגדל.</p><p class="src"><bdi>SIWW, Aquasur, WEFTEC, IFAT</bdi> קיר 9</p></div>
+    </div>
+    <div class="gallery">
+      <figure class="g8"><img src="img/aquasur-a-wall.jpg" alt="קיר אוקיינוס ב-Aquasur עם A שקופה גדולה" loading="lazy" width="896" height="606"><figcaption>תפקיד 2 · <bdi>Atlantium-Aquasur-booth.pdf</bdi>, עמ' 5: <bdi>A</bdi> אחת על פני ארבעה פאנלים.</figcaption></figure>
+      <figure class="g4"><img src="img/weftec-tower.jpg" alt="גרפיקת מגדל WEFTEC עם A לבנה על אוקיינוס" loading="lazy" width="559" height="736"><figcaption>תפקיד 3 · מגדל <bdi>WEFTEC</bdi>, ‎240 × 95. המצגת מציעה <bdi>A</bdi> מ-MDF מוגבה עם תאורת <bdi>LED</bdi> אחורית.</figcaption></figure>
+      <figure class="g8"><img src="img/siww-counter.jpg" alt="דלפק SIWW עם לוגו במרכז ו-A בטורקיז בצדדים" loading="lazy" width="1316" height="591"><figcaption>תפקיד 3 · דלפק <bdi>SIWW</bdi>: ‏535 + 1030 + 535 מ"מ, גובה 760 מ"מ. לוגו במרכז, <bdi>A</bdi> בכל צד.</figcaption></figure>
+      <figure class="g4"><img src="img/phil-1.jpg" alt="רול-אפ פיליפינים עם כותרת נייבי וסימן מים A" loading="lazy" width="520" height="1259" style="max-height:420px;width:auto;margin:auto"><figcaption>תפקיד 1 · רול-אפ פיליפינים ‎970 × 2350 מ"מ.</figcaption></figure>
+    </div>
+    <div class="rule">
+      <div><h4>קבוע</h4>הצורה: אף פעם לא נמתחת, מסובבת או משורטטת מחדש. לבנה או שקופה-בהירה כשהיא רקע. <bdi>A</bdi> דומיננטית אחת לכל משטח.</div>
+      <div><h4>גמיש</h4>שקיפות, כיוון החיתוך, קנה מידה וחומר (הדפס, <bdi>MDF</bdi> מוגבה, תאורה אחורית).</div>
+      <div><h4>לבדוק בהדמיה</h4>לסמן בעיגול כל <bdi>A</bdi>. הפינה המעוגלת והחיתוך האלכסוני צריכים להיקרא, גם כשהיא חתוכה. שום מסך, מוצר או רהיט לא מסתיר אותה.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="colour">
+  <div class="wrap">
+    <h2>צבע <span>טורקיז מוביל, נייבי מעגן, לבן נושם</span></h2>
+    <p class="lede muted">הערכים כאן נלקחו מהגדרות הצבע בתוך קובצי ה-PDF, והם זהים בכל הקבצים שמשתמשים בהם. רוחב הדוגמיות משקף כמה משתמשים בכל צבע.</p>
+    <div class="sw">
+      <div class="c1"><b>טורקיז</b><bdi>#00BAC6 · RGB 0 186 198</bdi>צבע השדה הראשי, נתונים, <bdi>"HOD UV"</bdi> על לבן</div>
+      <div class="c2"><b>נייבי</b><bdi>#1E3063 · RGB 30 48 99</bdi>טקסט, פסי כותרת, עמודים, דלפקים</div>
+      <div class="c3"><b>לבן</b><bdi>#FFFFFF</bdi>האזור התחתון של קירות ופוסטרים</div>
+      <div class="c4"><b>אפור בהיר</b><bdi>#EBEBEC</bdi>קירות תוכן, גלריות</div>
+      <div class="c5"><b>כתום</b><bdi>#F47A4D</bdi>קווים קטנים בלבד</div>
+    </div>
+    <p class="src">טורקיז הלוגו על נייבי בהיר מעט יותר: <bdi>#00BDCD</bdi> (<bdi>CIIE, CBST</bdi>). לא של <bdi>Atlantium</bdi>: <bdi>#002B5C</bdi>, <bdi>#0F0057</bdi> והירוק-ליים בשערי המצגות שייכים לתבנית של <bdi>OZ</bdi>. הפאשיה הסגולה ב-Aquasur היא של המארגנים.</p>
+    <div class="rule">
+      <div><h4>כן</h4>על קירות ופוסטרים: טורקיז ממלא כשליש, צילום עוד שליש, ולבן את השאר. טקסט על לבן בנייבי, על טורקיז בלבן, ועל נייבי בלבן עם לוגו טורקיז.</div>
+      <div><h4>כותרת דו-שורתית על טורקיז</h4>שורה ראשונה בנייבי בולד, שנייה בלבן רגיל (<bdi>WEFTEC A/B/C, Aquatech</bdi> קיר 1). ברול-אפים הסדר הפוך: רקע לבן, פס נייבי, וטורקיז רק בלשוניות ובהדגשות.</div>
+      <div><h4>לבדוק בהדמיה</h4>במבט מהמעבר הקדמי, הטורקיז הוא הצבע הראשון שבולט, והנייבי מופיע רק כטקסט, פס, עמוד או דלפק.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="type">
+  <div class="wrap">
+    <h2>טיפוגרפיה <span><bdi>Poppins</bdi></span></h2>
+    <p class="lede muted">כל התווים הלטיניים בכל עשרת הקבצים מסודרים ב-Poppins: ‏<bdi>Light</bdi>, ‏<bdi>Regular</bdi>, ‏<bdi>Medium</bdi>, ‏<bdi>SemiBold</bdi> ו-Bold. סינית ב-SimHei. כותרות תמיד מצמידות שני משקלים. בגרסה העברית של הגיידליין הזה הטקסט העברי ב-Google Sans.</p>
+    <div class="spec">
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>רמה</th><th>משקל</th><th>דוגמה מהקבצים</th></tr></thead>
+          <tbody>
+            <tr><td>כותרת, שורה 1</td><td>Bold / SemiBold</td><td><bdi>"HOD UV Pure Performance"</bdi> (WEFTEC)</td></tr>
+            <tr><td>כותרת, שורה 2</td><td>Regular</td><td><bdi>"Chemical-Free Water Treatment"</bdi></td></tr>
+            <tr><td>סלוגן קצר</td><td><bdi>Regular</bdi>, עם נקודה</td><td><bdi>"Simply performing."</bdi> (Aquatech) · <bdi>"Distinctly Different. Simply Works."</bdi> (IFAT)</td></tr>
+            <tr><td>מספר נתון</td><td><bdi>SemiBold</bdi>, גדול, + עילי</td><td><bdi>"20+ Years of Expertise"</bdi> · <bdi>"5,000 / 700 / 65+"</bdi></td></tr>
+            <tr><td>תוויות אייקונים, בולטים</td><td>Regular / Light</td><td><bdi>"Chemical Free"</bdi> · <bdi>"Real-time Monitoring"</bdi></td></tr>
+            <tr><td>טאגליין</td><td><bdi>Regular</bdi>, ריווח רחב מאוד</td><td><bdi>"Pure Performance"</bdi> מתחת ללוגו</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="rule">
+      <div><h4>כן</h4><bdi>Title Case</bdi> בכותרות באנגלית. להוסיף ™ אחרי <bdi>HOD</bdi> בכותרות ראשיות (<bdi>Aquatech, IFAT, Fenasan, CIIE</bdi>).</div>
+      <div><h4>גמיש</h4>גודל הכותרת לפי הפורמט: כחצי מהבלוק בפוסטר של <bdi>PMEC</bdi>, הרבה יותר קטן בקירות ביתן כדי להשאיר מקום להדמיה.</div>
+      <div><h4>לבדוק בהדמיה</h4>הכותרת הראשית נקראת ממרחק 3 עד 4 מ'. אין פאנל עם יותר משלוש רמות טקסט.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="logo">
+  <div class="wrap">
+    <h2>לוגו וקווי מבט <span>הנקודה הגבוהה, הפינה החיצונית</span></h2>
+    <div class="lv">
+      <div class="on-teal"><span class="lk" dir="ltr"><span class="logo"></span><em>Pure Performance</em></span><small>לבן על טורקיז · רוב הפאנלים</small></div>
+      <div class="on-navy"><span class="lk" dir="ltr"><span class="logo"></span><em>Pure Performance</em></span><small>טורקיז על נייבי · <bdi>Philippines, CIIE</bdi></small></div>
+      <div class="on-white"><span class="lk" dir="ltr"><span class="logo"></span><em>Pure Performance</em></span><small>טורקיז על לבן · פאשיה, דלפק, מגדל</small></div>
+      <div class="on-x"><span class="lk" dir="ltr"><span class="logo"></span><em style="opacity:0">.</em></span><small>נייבי על טורקיז</small></div>
+    </div>
+    <div class="fig2">
+      <figure class="shot">
+        <img src="img/aquatech-render.jpg" alt="הדמיית ביתן L של Aquatech אמסטרדם" loading="lazy" width="1400" height="736">
+        <span class="pin" style="left:82%;top:16%">1</span>
+        <span class="pin" style="left:39%;top:26%">2</span>
+        <span class="pin" style="left:24%;top:52%">3</span>
+        <span class="pin" style="left:67%;top:58%">4</span>
+        <figcaption><bdi>Atlantium_Aquatech_Amsterdam_Demo_V4A.pdf</bdi>, עמ' 2 · ביתן בצורת <bdi>L</bdi>, קירות 300 + 200 / 400 ס"מ, גובה 300 ס"מ.</figcaption>
+      </figure>
+      <div>
+        <ol class="keys">
+          <li><b>לוגו בפינה החיצונית.</b> בקיר הצד הלוגו עובר לפינה החיצונית העליונה, כדי שייקרא מהמעבר הצדדי.</li>
+          <li><b>הלוגו פותח כל פאנל</b>, בפינה השמאלית העליונה של כל בלוק טורקיז, כשאין פאנל לוגו עליון.</li>
+          <li><b>מוצר אמיתי</b> עומד בקצה הפתוח, מול הצילום שלו.</li>
+          <li><b>פס הטורקיז רץ בגובה אחד</b> לאורך שני הקירות, ואפור בהיר מתחתיו, כך שהפינה נקראת כמשטח אחד.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="fig2 rev">
+      <div>
+        <ol class="keys">
+          <li><b>לוגו בפאשיה</b> במרכז, הגדול ביותר בביתן, עם <bdi>"Pure Performance"</bdi>.</li>
+          <li><b>לוגו בדלפק</b> בפינה הקדמית, מול המעבר.</li>
+          <li><b>מוצר באור</b>: יחידה אמיתית עם זוהר <bdi>UV</bdi> כחול ליד קיר ה-Open Channel.</li>
+          <li><b>הגרפיקה נעצרת בכשלושה רבעים</b> מגובה הקיר, והרבע התחתון נשאר לבן.</li>
+          <li><b>קיר צד</b> לניטור ולטכנולוגיה.</li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="img/siww-op1.jpg" alt="ביתן Shell scheme של SIWW 2026, אופציה 1" loading="lazy" width="1400" height="736">
+        <span class="pin" style="left:62%;top:18%">1</span>
+        <span class="pin" style="left:34%;top:76%">2</span>
+        <span class="pin" style="left:62%;top:64%">3</span>
+        <span class="pin" style="left:43%;top:70%">4</span>
+        <span class="pin" style="left:76%;top:52%">5</span>
+        <figcaption><bdi>Atlantium_SIWW_Demo_2026_V3.pdf</bdi>, עמ' 2 · <bdi>Shell scheme</bdi> ‏4 × 3 מ', קירות 2.47 מ'.</figcaption>
+      </figure>
+    </div>
+    <div class="rule">
+      <div><h4>קבוע</h4>הלוגו תמיד למעלה, אף פעם לא מתחת לכותרת, ותמיד בצבע אחד: לבן, טורקיז או נייבי.</div>
+      <div><h4>גמיש</h4>ימין או שמאל לפי כיוון ההגעה. הטאגליין בפאשיה ובדלפק, ואפשר לוותר עליו בפוסטרים שהכותרת שלהם כבר אומרת <bdi>"Pure Performance"</bdi>.</div>
+      <div><h4>לבדוק בהדמיה</h4>מכל כיוון הגעה (חזית, וצד בביתן פינתי) לשים נקודת מבט בגובה 1.60 מ' במעבר. לפחות לוגו שלם אחד נראה מעל גובה הראש, בלי שמסך, מוצר או הפאשיה של המארגנים מסתירים אותו.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band navy" id="message">
+  <div class="wrap" style="position:relative">
+    <h2>היררכיית מסרים <span>נושא אחד לכל קיר, תמיד בסדר הזה</span></h2>
+    <div class="fig2">
+      <figure class="shot">
+        <img src="img/ifat-w5-6.jpg" alt="IFAT קירות 5 ו-6, קיר טכנולוגיה" loading="lazy" width="1176" height="697">
+        <figcaption><bdi>IFAT</bdi> קירות 5–6 (‏2.97 מ'): טכנולוגיה וניטור בזמן אמת על קיר אחד.</figcaption>
+      </figure>
+      <ol class="keys">
+        <li><b>לוגו</b>, ובנוסף לשונית סקטור ברול-אפים (<bdi>Industrial, Municipal, F&amp;B, Aquaculture, Pharma</bdi>).</li>
+        <li><b>כותרת דו-שורתית</b>: מוצר והבטחה בבולד, תועלת ברגיל. <bdi>"HOD UV"</bdi> מופיע כמעט בכל כותרת.</li>
+        <li><b>3 עד 5 תועלות עם אייקוני קו</b>, שתיים-שלוש מילים כל אחת.</li>
+        <li><b>בולטים טכניים</b> רק על קירות ופאנלים גדולים, עד 7 שורות קצרות (7 ב-WEFTEC, ו-6 בקיר 1 של <bdi>Aquatech</bdi>).</li>
+        <li><b>הוכחה</b>: מספר גדול, חותמת נייבי עגולה (<bdi>"Validated", "Patented Technology"</bdi>) או צילומי לפני/אחרי עגולים.</li>
+        <li><b>הדמיית מוצר</b> על התפר.</li>
+      </ol>
+    </div>
+    <div class="scroll" style="margin-top:40px">
+      <table class="stack" style="color:#fff">
+        <thead><tr><th style="color:#fff;border-color:#fff">הוכחה</th><th style="color:#fff;border-color:#fff">הניסוח בקבצים</th><th style="color:#fff;border-color:#fff">איפה</th></tr></thead>
+        <tbody>
+          <tr><td>ניסיון</td><td><bdi>20+ Years of Expertise</bdi></td><td><bdi>Aquatech, IFAT, SIWW, Aquasur</bdi>, ברושור</td></tr>
+          <tr><td>היקף</td><td><bdi>5,000 installations · 700 customers · 65+ countries</bdi></td><td>Philippines</td></tr>
+          <tr><td>תיקוף</td><td><bdi>Validated seal · 3rd party validated 99.99%</bdi></td><td>Aquatech, SIWW, Philippines, CBST</td></tr>
+          <tr><td>לפני / אחרי</td><td><bdi>Basket strainer before / after</bdi></td><td><bdi>Philippines, Fenasan, Aquatech</bdi> קיר 3</td></tr>
+          <tr><td>נתונים חיים</td><td><bdi>UV Lamp Output · %UVT · Flow Rate · Actual UV Dose</bdi></td><td><bdi>Aquatech</bdi> קיר 2, <bdi>IFAT</bdi> קיר 6, <bdi>SIWW</bdi></td></tr>
+          <tr><td>שירות</td><td><bdi>24/7 Customer Support</bdi></td><td>IFAT, Aquasur</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src" style="margin-top:18px">לוגואים של לקוחות: קיר לוגואים מלא קיים רק בברושור (כ-24 לקוחות אקוואקולטורה, גריד 8 × 3, בצבעים המקוריים). בביתנים מופיע רק שותף ההפצה (<bdi>Atlantis</bdi>, ‏<bdi>IFAT</bdi> קיר 7). האם ביתנים יקבלו קיר לוגואים של לקוחות, עדיין פתוח.</p>
+  </div>
+</section>
+
+<section class="band" id="imagery">
+  <div class="wrap">
+    <h2>צילום <span>מים קרירים, סקטורים אמיתיים, נירוסטה חתוכה</span></h2>
+    <div class="gallery">
+      <figure style="--ar:1.499"><img src="img/ciie.jpg" alt="קיר מוליכים למחצה ב-CIIE" loading="lazy" width="1400" height="934"><figcaption>קיר <bdi>CIIE</bdi>: צילום סקטור גדול אחד (פרוסת סיליקון), בלוק לוגו בנייבי, הדמיה על התפר.</figcaption></figure>
+      <figure style="--ar:1.471"><img src="img/ifat-w7-t.jpg" alt="IFAT קיר 7, גלריית סקטורים" loading="lazy" width="946" height="643"><figcaption><bdi>IFAT</bdi> קיר 7: גלריה של 5 סקטורים על אפור בהיר, לתערוכות כלליות.</figcaption></figure>
+      <div class="br" aria-hidden="true"></div>
+      <figure style="--ar:1.395"><img src="img/weftec-b-t.jpg" alt="WEFTEC פאנל B, ילד שותה מברזייה" loading="lazy" width="766" height="549"><figcaption><bdi>WEFTEC</bdi> פאנל <bdi>B</bdi>, ‏211.5 × 151.5: אנשים ומי שתייה לקהל מוניציפלי.</figcaption></figure>
+      <figure style="--ar:2"><img src="img/fenasan.jpg" alt="פוסטר Fenasan" loading="lazy" width="1400" height="700"><figcaption><bdi>Fenasan</bdi> ‏1800 × 900: עיגולי לפני/אחרי וסכר הובר. הפוסטר היחיד שבו ההדמיה בפינה השמאלית התחתונה.</figcaption></figure>
+    </div>
+    <div class="scroll" style="margin-top:36px">
+      <table class="stack">
+        <thead><tr><th>סקטור</th><th>צילום חוזר</th><th>קבצים</th></tr></thead>
+        <tbody>
+          <tr><td>מוניציפלי / שתייה</td><td>סכר הובר, מתקן טיהור מהאוויר, ילד שותה</td><td><bdi>Philippines, Fenasan, Aquatech</bdi> קיר 3, <bdi>WEFTEC B/C</bdi></td></tr>
+          <tr><td>מזון ומשקאות</td><td>קו ייצור בקבוקים, סירופ נשפך</td><td><bdi>CBST, WEFTEC A, IFAT</bdi> קיר 4</td></tr>
+          <tr><td>פארמה</td><td>כלי מעבדה עם נוזל טורקיז</td><td>PMEC</td></tr>
+          <tr><td>מוליכים למחצה</td><td>פרוסת סיליקון במכונה</td><td>CIIE</td></tr>
+          <tr><td>אקוואקולטורה</td><td>להקת דגים מתחת למים</td><td><bdi>Philippines</bdi>, ברושור, <bdi>Aquasur</bdi></td></tr>
+          <tr><td>שירות</td><td>טכנאי עם קסדה ליד מערכת</td><td>Philippines, Aquasur</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rule">
+      <div><h4>הדמיות מוצר</h4>נירוסטה חתוכה, צל רך, אף פעם לא על רקע. תוספות חוזרות: מסך הבקרה עם התצוגה בטורקיז, וחתך הריאקטור השקוף שזוהר בכחול.</div>
+      <div><h4>גמיש</h4>צילום גדול אחד לתערוכה של סקטור יחיד (<bdi>PMEC, CIIE</bdi>). גלריה של 5 עד 8 לתערוכה כללית (<bdi>IFAT</bdi> קירות 7 ו-11).</div>
+      <div><h4>לבדוק בהדמיה</h4>לסמן כל צילום חם או רווי מדי, וכל מוצר שעדיין יושב על הרקע המקורי שלו.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="demo">
+  <div class="wrap">
+    <h2>דמו, מסכים ודלפק <span>מוקד פיזי אחד לכל ביתן</span></h2>
+    <div class="fig2">
+      <figure class="shot">
+        <img src="img/weftec-persp.jpg" alt="פרספקטיבה של ביתן WEFTEC" loading="lazy" width="1400" height="736">
+        <span class="pin" style="left:83%;top:31%">1</span>
+        <span class="pin" style="left:88%;top:62%">2</span>
+        <span class="pin" style="left:68%;top:60%">3</span>
+        <span class="pin" style="left:40%;top:75%">4</span>
+        <span class="pin" style="left:62%;top:42%">5</span>
+        <span class="pin" style="left:22%;top:46%">6</span>
+        <figcaption><bdi>Atlantium_Wftec_Demo_2026_V2.pdf</bdi>, עמ' 7 · ביתן בנוי גדול עם מגדל.</figcaption>
+      </figure>
+      <ol class="keys">
+        <li><b>לוגו על המגדל</b>, הנקודה הגבוהה ביותר בביתן.</li>
+        <li><b><bdi>A</bdi> אוקיינוס</b> בצד המגדל.</li>
+        <li><b>וילון אור טורקיז</b> כמוקד כשאין יחידה אמיתית: <bdi>UV</bdi> שרואים.</li>
+        <li><b>דלפק</b> לבן, חזית גל טורקיז, לוגו.</li>
+        <li><b>מסך טלוויזיה אמיתי</b> על הקיר האחורי.</li>
+        <li><b>רפפות עץ</b>: מופיעות רק כאן. החלטה של הלקוח.</li>
+      </ol>
+    </div>
+    <div class="scroll" style="margin-top:36px">
+      <table class="stack">
+        <thead><tr><th>ביתן</th><th>מוקד</th><th>מסך</th><th>דלפק</th></tr></thead>
+        <tbody>
+          <tr><td>Aquatech</td><td>יחידת <bdi>Open Channel</bdi> אמיתית ליד הצילום שלה, קיר 1</td><td>מסך בקרה מודפס, קיר 2</td><td>אין</td></tr>
+          <tr><td>SIWW</td><td>יחידה אנכית עם אור כחול</td><td>מסך בקרה מודפס, קיר צד</td><td>לבן: לוגו במרכז, <bdi>A</bdi> טורקיז בצדדים</td></tr>
+          <tr><td>WEFTEC</td><td>וילון אור טורקיז במגדל</td><td>טלוויזיה אמיתית</td><td>לבן, גל טורקיז, לוגו</td></tr>
+          <tr><td>IFAT</td><td>שולחן ישיבות, שולחן תצוגה</td><td>מסך בקרה מודפס, קיר 6</td><td>במקומו עמוד נייבי עם <bdi>A</bdi></td></tr>
+          <tr><td>Aquasur</td><td>שולחן וכיסאות</td><td>אין</td><td>נייבי עם <bdi>A</bdi> לבנה</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="layouts">
+  <div class="wrap">
+    <h2>פריסות <span>אותם עוגנים, ארבעה סוגי שטח</span></h2>
+    <div class="lay">
+      <article>
+        <img src="img/siww-op1.jpg" alt="ביתן Shell scheme קומפקטי של SIWW" loading="lazy" width="1400" height="736">
+        <div><span class="tag">קומפקטי, פתוח לצד אחד · <bdi>SIWW, Aquasur</bdi></span><h3>Shell scheme</h3>
+        <ul><li>הלוגו הגדול ביותר בפאשיה, במרכז, ועוד אחד על הדלפק בפינה הקדמית.</li><li>להדפיס את שלושת הרבעים העליונים של כל קיר, ולהשאיר את הרבע התחתון לבן, שם רהיטים ואנשים מסתירים אותו.</li><li>הקיר האחורי מחולק לשני מסרים לכל היותר, וקיר צד אחד לניטור.</li><li>פאנלים צרים (<bdi>Aquasur</bdi>): לסירוגין פסי נייבי, טורקיז ואוקיינוס, ו-A גדולה אחת שחוצה כמה מהם.</li></ul></div>
+      </article>
+      <article>
+        <img src="img/aquatech-render.jpg" alt="ביתן פינתי של Aquatech" loading="lazy" width="1400" height="736">
+        <div><span class="tag">פינתי / <bdi>L · Aquatech</bdi></span><h3>שני קירות, שני מעברים</h3>
+        <ul><li>לוגו בפינה החיצונית העליונה של קיר הצד, בשביל המעבר הצדדי.</li><li>מוצר אמיתי בקצה הפתוח של הקיר האחורי, ליד הצילום שלו.</li><li>פס טורקיז בגובה אחד לאורך שני הקירות, כך שהפינה נקראת כמשטח אחד.</li></ul></div>
+      </article>
+      <article>
+        <img src="img/ifat-render-a.jpg" alt="ביתן IFAT פתוח לכמה צדדים" loading="lazy" width="1400" height="736">
+        <div><span class="tag">פתוח לכמה צדדים · <bdi>IFAT</bdi></span><h3>לסמן כל כניסה</h3>
+        <ul><li>מגדל אוקיינוס ברוחב 57 ס"מ עם <bdi>A</bdi> חתוכה בכל כניסה, כזוג במראה.</li><li>עמוד נייבי עם <bdi>A</bdi> במילוי אוקיינוס כנקודת ציון עצמאית (קיר 9).</li><li>קיר אחד לכל נושא, ואפור בהיר לגלריות כדי שהטורקיז לא ישתלט.</li><li>קירות שפונים החוצה נושאים את הלוגו או את <bdi>"Pure Performance"</bdi>.</li></ul></div>
+      </article>
+      <article>
+        <img src="img/weftec-front.jpg" alt="ביתן WEFTEC, מבט חזית" loading="lazy" width="1400" height="736">
+        <div><span class="tag">ביתן בנוי גדול · <bdi>WEFTEC</bdi></span><h3>נקודת ציון מעל הקהל</h3>
+        <ul><li>מגדל עם לוגו בראשו, שנראה מכל האולם, ו-A אוקיינוס בצדו.</li><li>פאנלי מסר ממוסגרים (‏211.5 × 151.5) על קירות לבנים, סקטור אחד בכל אחד.</li><li>אור כדמו כשאין יחידה פיזית.</li></ul></div>
+      </article>
+    </div>
+    <div class="gallery" style="margin-top:48px">
+      <figure class="g8"><img src="img/cbst.jpg" alt="קיר CBST ‏6000 על 2500" loading="lazy" width="1400" height="584"><figcaption>קיר רחב · <bdi>CBST</bdi> ‏6000 × 2500: בלוק צבע וצילום, בסיס לבן 20 עד 35%, הדמיה בפינה הימנית התחתונה.</figcaption></figure>
+      <figure class="g4"><img src="img/brochure.jpg" alt="עמוד ברושור אקוואקולטורה, סין" loading="lazy" width="1400" height="1187"><figcaption>ברושור: פס נייבי עם <bdi>A</bdi> שמגשרת אל הצילום, נתונים בטורקיז, גריד לוגואים של לקוחות.</figcaption></figure>
+      <figure class="g12" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px">
+        <img src="img/phil-1.jpg" alt="רול-אפ Industrial" loading="lazy"><img src="img/phil-3.jpg" alt="רול-אפ Municipal" loading="lazy"><img src="img/phil-5.jpg" alt="רול-אפ F&amp;B" loading="lazy"><img src="img/phil-6.jpg" alt="רול-אפ Aquaculture" loading="lazy"><img src="img/phil-7.jpg" alt="רול-אפ Global Presence" loading="lazy"><img src="img/phil-8.jpg" alt="רול-אפ Service" loading="lazy">
+        <figcaption style="grid-column:1/-1">סדרת רול-אפים · <bdi>Philippines</bdi> ‏970 × 2350 מ"מ: אותה כותרת נייבי, לוגו, <bdi>A</bdi> ולשונית סקטור בטורקיז בכל באנר, ומשתנים רק האייקון ושם הסקטור. קודם הסקטורים, אחר כך <bdi>Global Presence</bdi>, שירות וגלריה. להשאיר את ה-20% התחתונים לבנים.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="decisions">
+  <div class="wrap">
+    <h2>החלטות פתוחות <span>איפה שהקבצים לא מסכימים</span></h2>
+    <p class="lede muted">לסגור אותן עם הלקוח פעם אחת, ואז לעדכן את העמוד. כדאי לבקש גם את ספר המותג הרשמי: ערכי <bdi>CMYK</bdi> ו-Pantone להדפסה, שטח נקי סביב הלוגו וגודל מינימלי לא מתועדים באף קובץ.</p>
+    <div class="scroll" style="margin-top:32px">
+      <table class="stack">
+        <thead><tr><th>נושא</th><th>אופציה <bdi>A</bdi></th><th>אופציה <bdi>B</bdi></th><th>המלצה</th></tr></thead>
+        <tbody>
+          <tr><td>פאנלים בנייבי בקירות תוכן</td><td>הכול טורקיז (<bdi>SIWW</bdi> אופ' 1, <bdi>Aquatech, IFAT</bdi>)</td><td>פאנל נייבי אחד להפרדת נושאים (<bdi>SIWW</bdi> אופ' 2, <bdi>CIIE, Aquasur</bdi>)</td><td>לכל היותר פאנל נייבי אחד, כדי שהטורקיז יישאר דומיננטי</td></tr>
+          <tr><td>שקיפות סימן המים</td><td>כ-12% (<bdi>PMEC</bdi>)</td><td>כ-25% (<bdi>Fenasan</bdi>)</td><td>ערך קבוע אחד, 15 עד 20%</td></tr>
+          <tr><td>צבע הלוגו על טורקיז</td><td>לבן (כל שאר הקבצים)</td><td>נייבי (<bdi>PMEC</bdi>)</td><td>לבן</td></tr>
+          <tr><td>צבע הדלפק</td><td>לבן, לוגו טורקיז (<bdi>SIWW, WEFTEC</bdi>)</td><td>נייבי, <bdi>A</bdi> לבנה (<bdi>Aquasur</bdi>)</td><td>הלקוח מחליט</td></tr>
+          <tr><td>לוגואים לביתן</td><td>אחד לכל פאנל (עד 5 ב-SIWW ‏4 × 3 מ')</td><td>לוגו גדול אחד לכל צד גלוי</td><td>הלקוח מחליט</td></tr>
+          <tr><td>חומרים</td><td>קירות לבנים נקיים (כל השאר)</td><td>רפפות עץ (<bdi>WEFTEC</bdi>)</td><td>הלקוח מחליט: חדש למותג</td></tr>
+          <tr><td>קיר לוגואים של לקוחות</td><td>אין בביתנים</td><td>גריד בצבעים מקוריים (ברושור)</td><td>אם כן, נייבי מונוכרום</td></tr>
+          <tr><td>מיקום ההדמיה בפוסטרים</td><td>ימין למטה (<bdi>PMEC, CIIE, CBST</bdi>)</td><td>שמאל למטה מתחת לכותרת (<bdi>Fenasan</bdi>)</td><td>ימין למטה כברירת מחדל</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="fig2" style="margin-top:44px">
+      <figure class="shot"><img src="img/siww-op1-walls.jpg" alt="SIWW אופציה 1, כל הקירות בטורקיז" loading="lazy" width="1400" height="631"><figcaption><bdi>SIWW</bdi> אופציה 1: הכול טורקיז.</figcaption></figure>
+      <figure class="shot"><img src="img/siww-op2-walls.jpg" alt="SIWW אופציה 2, עם פאנל נייבי" loading="lazy" width="1400" height="631"><figcaption><bdi>SIWW</bdi> אופציה 2: פאנל נייבי למסר של מי השפכים.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band navy" id="checklist">
+  <div class="wrap" style="position:relative">
+    <h2>בדיקת קונספט ראשון <span>תשע שאלות לענות עליהן בהדמיה</span></h2>
+    <ul class="check" id="ck">
+      <li><label><input type="checkbox"><span>במידה ואין פאנל עליון עם הלוגו בגדול: מכל כיוון הגעה (חזית, וצד בביתן פינתי) נראה לוגו שלם אחד מעל גובה הראש, ושום דבר לא מסתיר אותו.</span></label></li>
+      <li><label><input type="checkbox"><span>הטורקיז <bdi>#00BAC6</bdi> הוא הצבע הדומיננטי במבט מהחזית, והנייבי <bdi>#1E3063</bdi> מופיע רק כעוגן.</span></label></li>
+      <li><label><input type="checkbox"><span>בכל קיר יש בלוק צבע וצילום ברורים, והרבע התחתון נשאר לבן או אפור בהיר.</span></label></li>
+      <li><label><input type="checkbox"><span><bdi>A</bdi> דומיננטית אחת לכל משטח, באחד משלושת התפקידים, אף פעם לא מעוותת.</span></label></li>
+      <li><label><input type="checkbox"><span>כל קיר נושא מסר אחד בסדר הזה: לוגו, כותרת דו-שורתית, תועלות, הוכחה, מוצר.</span></label></li>
+      <li><label><input type="checkbox"><span>הכותרת הראשית נקראת מ-3 עד 4 מ', ובכל פאנל לא יותר משלוש רמות טקסט.</span></label></li>
+      <li><label><input type="checkbox"><span>כל הטקסט הלטיני ב-Poppins, ו-HOD מגיע עם ™ בכותרות.</span></label></li>
+      <li><label><input type="checkbox"><span>הדמיות המוצר עם צל רך, ויושבות על התפר בין הצבע ללבן.</span></label></li>
+      <li><label><input type="checkbox"><span>כל הצילומים בגוון קריר כחול-טורקיז ומתאימים לסקטור של התערוכה.</span></label></li>
+    </ul>
+    <div class="progress"><div class="bar"><i id="pb"></i></div><span id="pt">0 מתוך 9 סומנו</span><button class="btn" id="rs" type="button">ניקוי</button></div>
+  </div>
+</section>
+
+</div></div>
+
+<script>
+{
+  const boxes=[...document.querySelectorAll('#ck input')],pb=document.getElementById('pb'),pt=document.getElementById('pt');
+  let saved=[];try{saved=JSON.parse(localStorage.getItem('atl-ck')||'[]')}catch(e){}
+  boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',upd)});
+  function upd(){const n=boxes.filter(b=>b.checked).length;pb.style.width=(n/boxes.length*100)+'%';pt.textContent=n+' מתוך '+boxes.length+' סומנו';try{localStorage.setItem('atl-ck',JSON.stringify(boxes.map(b=>b.checked)))}catch(e){}}
+  document.getElementById('rs').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);upd()});
+  upd();
+  const links=[...document.querySelectorAll('.nav ol a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const mark=()=>{let k=-1;secs.forEach((x,n)=>{if(x&&x.getBoundingClientRect().top<=140)k=n});links.forEach((l,n)=>n===k?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'))};
+  let tick=0;addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;mark()})}},{passive:true});mark();
+  const nav=document.getElementById('nav'),mb=document.getElementById('mb');
+  const setOpen=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'סגירה':'תפריט'};
+  mb.addEventListener('click',()=>setOpen(!nav.classList.contains('open')));
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+  document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',()=>{a.href=a.getAttribute('href').split('#')[0]+location.hash}));
+}
+</script>
+</body>
+</html>
